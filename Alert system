@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Credit Card Fraud Alert System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        .input-box {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💳 Credit Card Fraud Alert</h1>
+
+    <p>AI/ML Based Transaction Monitoring System</p>
+
+    <div class="input-box">
+        <label>Transaction Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+    </div>
+
+    <div class="input-box">
+        <label>Transaction Score</label>
+        <input type="number" id="score" placeholder="Enter transaction score">
+    </div>
+
+    <button onclick="checkTransaction()">
+        Check Transaction
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function checkTransaction() {
+
+    let amount = Number(document.getElementById("amount").value);
+    let score = Number(document.getElementById("score").value);
+
+    let result = document.getElementById("result");
+
+    if (amount <= 0 || score < 0) {
+        result.style.display = "block";
+        result.innerHTML = "Please enter valid transaction details.";
+        return;
+    }
+
+    /*
+       Demo alert logic for frontend.
+       Actual ML prediction is performed by Python.
+    */
+
+    if (amount > 50000 || score > 80) {
+
+        result.style.display = "block";
+        result.innerHTML = "⚠️ FRAUD ALERT: Suspicious Transaction";
+
+    } else {
+
+        result.style.display = "block";
+        result.innerHTML = "✅ TRANSACTION SAFE";
+
+    }
+}
+
+</script>
+
+</body>
+</html>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report, accuracy_score
+
+# Load dataset
+df = pd.read_csv("data/creditcard_sample.csv")
+
+# Features and target
+X = df.drop("Class", axis=1)
+y = df["Class"]
+
+# Scale features
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X_scaled,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+# Train ML model
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+
+# Prediction
+y_pred = model.predict(X_test)
+
+print("Credit Card Fraud Detection System")
+print("-----------------------------------")
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred))
+
+# Test transaction
+def check_transaction(transaction):
+    transaction = scaler.transform([transaction])
+    prediction = model.predict(transaction)
+
+    if prediction[0] == 1:
+        return "⚠️ FRAUD ALERT"
+    else:
+        return "✅ TRANSACTION SAFE"
+
+
+print("\nModel training completed successfully.")pandas
+scikit-learn
+jupyter
+numpy1. Import Libraries
+2. Load Dataset
+3. Data Cleaning
+4. Exploratory Data Analysis
+5. Feature Selection
+6. Train/Test Split
+7. StandardScaler
+8. Logistic Regression
+9. Model Prediction
+10. Accuracy
+11. Classification Report
+12. Fraud Alertresult.innerHTML
